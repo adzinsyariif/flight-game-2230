@@ -1,0 +1,87 @@
+/* Emberwing Sky Trials — HUD and screens. Instruments lit like a flown panel:
+   deep teal glass, ember amber readouts, chunky condensed type. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; overflow: hidden; background: #0b2233; }
+body { font-family: "Arial Narrow", "Helvetica Neue", Arial, sans-serif; color: #eaf6ff; }
+#sky { position: fixed; inset: 0; width: 100%; height: 100%; display: block; }
+.hidden { display: none !important; }
+
+/* ---------- HUD ---------- */
+#hud { position: fixed; inset: 0; pointer-events: none; }
+#hud-top {
+  position: absolute; top: 14px; left: 50%; transform: translateX(-50%);
+  display: flex; gap: 10px;
+}
+.gauge {
+  background: rgba(6, 32, 46, 0.78); border: 1px solid rgba(255, 176, 92, 0.55);
+  border-radius: 8px; padding: 6px 14px 4px; text-align: center; min-width: 104px;
+  box-shadow: 0 0 14px rgba(255, 140, 40, 0.18), inset 0 0 18px rgba(0,0,0,0.5);
+}
+.glabel { display: block; font-size: 11px; letter-spacing: 3px; color: #ffb05c; }
+.gauge span:nth-child(2) { font-size: 30px; font-weight: 700; color: #fff7e8; font-variant-numeric: tabular-nums; }
+.gunit { font-size: 11px; color: #9fd8e8; margin-left: 3px; }
+
+#hud-mission {
+  position: absolute; top: 14px; left: 16px; background: rgba(6, 32, 46, 0.78);
+  border: 1px solid rgba(127, 231, 255, 0.5); border-radius: 8px; padding: 8px 14px;
+}
+#mission-name { font-size: 13px; letter-spacing: 2px; color: #7fe7ff; }
+#mission-state { font-size: 22px; font-weight: 700; color: #fff7e8; }
+#mission-time { font-size: 15px; color: #ffb05c; font-variant-numeric: tabular-nums; }
+
+#hud-bars { position: absolute; left: 16px; bottom: 18px; width: 230px; }
+.bar-row { display: flex; align-items: center; gap: 8px; margin-top: 6px; font-size: 12px; letter-spacing: 2px; color: #cfeefc; }
+.bar { flex: 1; height: 12px; background: rgba(4, 20, 30, 0.8); border: 1px solid rgba(159, 216, 232, 0.6); border-radius: 6px; overflow: hidden; }
+.bar > div { height: 100%; width: 100%; transition: width 0.15s linear; }
+#fuel-fill { background: linear-gradient(90deg, #ff7a2f, #ffb05c); }
+#hull-fill { background: linear-gradient(90deg, #2fd48a, #9fe8b0); }
+#thr-fill { background: linear-gradient(90deg, #3fa7ff, #7fe7ff); width: 0%; }
+
+#hud-score {
+  position: absolute; right: 16px; bottom: 18px; font-size: 16px; letter-spacing: 2px;
+  background: rgba(6, 32, 46, 0.78); border: 1px solid rgba(255, 176, 92, 0.55);
+  border-radius: 8px; padding: 8px 16px; color: #cfeefc;
+}
+#hud-score b { color: #ffb05c; font-size: 24px; }
+
+#reticle {
+  position: absolute; left: 50%; top: 50%; width: 34px; height: 34px; transform: translate(-50%, -50%);
+  border: 2px solid rgba(255, 247, 232, 0.85); border-radius: 50%;
+}
+#reticle::after { content: ""; position: absolute; left: 50%; top: 50%; width: 4px; height: 4px; background: #ffb05c; border-radius: 50%; transform: translate(-50%, -50%); }
+
+#banner {
+  position: absolute; left: 50%; top: 26%; transform: translateX(-50%);
+  font-size: 40px; font-weight: 800; letter-spacing: 4px; color: #ffb05c;
+  text-shadow: 0 2px 18px rgba(0,0,0,0.65); opacity: 0; transition: opacity 0.25s;
+}
+#warn {
+  position: absolute; left: 50%; bottom: 24%; transform: translateX(-50%);
+  font-size: 20px; font-weight: 700; letter-spacing: 3px; color: #ff5a4e;
+  text-shadow: 0 1px 10px rgba(0,0,0,0.7); opacity: 0; transition: opacity 0.2s;
+}
+
+/* ---------- Screens ---------- */
+.screen {
+  position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: radial-gradient(ellipse at 50% 38%, rgba(10, 48, 70, 0.34), rgba(4, 16, 26, 0.72) 78%);
+  text-align: center; z-index: 5;
+}
+.screen h1 { font-size: 64px; line-height: 0.98; letter-spacing: 6px; color: #fff7e8; text-shadow: 0 4px 30px rgba(255, 122, 47, 0.45); }
+.screen h2 { font-size: 44px; letter-spacing: 5px; color: #fff7e8; margin-bottom: 14px; }
+.tag { margin-top: 16px; font-size: 19px; line-height: 1.45; color: #cfeefc; }
+.missions { display: flex; gap: 14px; margin-top: 28px; flex-wrap: wrap; justify-content: center; }
+.mission-btn, .screen button {
+  pointer-events: auto; cursor: pointer; background: rgba(8, 44, 64, 0.9); color: #fff7e8;
+  border: 1px solid #ffb05c; border-radius: 10px; padding: 14px 22px; font-size: 19px;
+  letter-spacing: 2px; font-family: inherit; font-weight: 700;
+}
+.mission-btn span { display: block; font-size: 13px; font-weight: 400; letter-spacing: 0; color: #9fd8e8; margin-top: 4px; }
+.mission-btn:hover, .screen button:hover { background: #ff7a2f; color: #1a0e02; }
+.mission-btn:hover span { color: #3a1c02; }
+.controls { margin-top: 26px; font-size: 15px; line-height: 1.7; color: #9fd8e8; }
+.controls b { color: #ffb05c; }
+.hint { margin-top: 10px; font-size: 14px; color: #7fb8cc; }
+.screen p { font-size: 17px; line-height: 1.6; color: #cfeefc; max-width: 620px; }
+#end-stats { margin: 16px 0 22px; font-size: 19px; line-height: 1.7; color: #ffb05c; font-variant-numeric: tabular-nums; }
+.screen button { margin: 6px; }

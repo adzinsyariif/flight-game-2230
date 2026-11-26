@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Emberwing Sky Trials — flight game</title>
+<link rel="stylesheet" href="./src/styles.css">
+<script type="importmap">
+{ "imports": { "three": "./vendor/three.module.min.js" } }
+</script>
+</head>
+<body>
+<canvas id="sky"></canvas>
+
+<div id="hud" class="hidden">
+  <div id="hud-top">
+    <div class="gauge"><span class="glabel">ALT</span><span id="alt">0</span><span class="gunit">m</span></div>
+    <div class="gauge"><span class="glabel">SPD</span><span id="spd">0</span><span class="gunit">km/h</span></div>
+    <div class="gauge"><span class="glabel">HDG</span><span id="hdg">000</span><span class="gunit">°</span></div>
+    <div class="gauge"><span class="glabel">V/S</span><span id="vsi">0</span><span class="gunit">m/s</span></div>
+  </div>
+  <div id="hud-mission">
+    <div id="mission-name">Ring Trial</div>
+    <div id="mission-state">Ring 1 / 8</div>
+    <div id="mission-time">0:00.0</div>
+  </div>
+  <div id="hud-bars">
+    <div class="bar-row"><span>FUEL</span><div class="bar"><div id="fuel-fill"></div></div></div>
+    <div class="bar-row"><span>HULL</span><div class="bar"><div id="hull-fill"></div></div></div>
+    <div class="bar-row"><span>THR</span><div class="bar"><div id="thr-fill"></div></div></div>
+  </div>
+  <div id="hud-score">SCORE <b id="score">0</b></div>
+  <div id="reticle"></div>
+  <div id="banner"></div>
+  <div id="warn"></div>
+</div>
+
+<div id="screen-start" class="screen">
+  <h1>EMBERWING<br>SKY TRIALS</h1>
+  <p class="tag">Thread the ember rings over the Caldera Isles.<br>Watch your fuel. Land like you mean it.</p>
+  <div class="missions">
+    <button data-mission="rings" class="mission-btn">RING TRIAL<span>8 rings, beat the clock</span></button>
+    <button data-mission="cargo" class="mission-btn">ISLAND HOPPER<span>touch down on 3 strips</span></button>
+    <button data-mission="free" class="mission-btn">FREE FLIGHT<span>no clock, just sky</span></button>
+  </div>
+  <div class="controls">
+    <div><b>W / S</b> pitch &nbsp; <b>A / D</b> roll &nbsp; <b>Q / E</b> rudder</div>
+    <div><b>Shift / Ctrl</b> throttle &nbsp; <b>Mouse</b> steer &nbsp; <b>C</b> camera &nbsp; <b>P</b> pause &nbsp; <b>R</b> restart</div>
+  </div>
+  <p class="hint">Click a mission, then hold Shift to spool up and roll down the runway. Rotate at 90 km/h.</p>
+</div>
+
+<div id="screen-pause" class="screen hidden">
+  <h2>PAUSED</h2>
+  <p>W/S pitch · A/D roll · Q/E rudder · Shift/Ctrl throttle<br>Mouse steers too. C toggles cockpit / chase. Land on a strip to refuel and repair.</p>
+  <button id="resume-btn">RESUME</button>
+</div>
+
+<div id="screen-end" class="screen hidden">
+  <h2 id="end-title">TRIAL COMPLETE</h2>
+  <p id="end-detail"></p>
+  <div id="end-stats"></div>
+  <button id="again-btn">FLY AGAIN</button>
+  <button id="menu-btn">MAIN MENU</button>
+</div>
+
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
